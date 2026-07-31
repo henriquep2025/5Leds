@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -36,
+      "left": -123,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 226.8,
+      "left": 196.2,
+      "attrs": { "color": "blue", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -51.6,
+      "left": 205.8,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 82.8,
+      "left": 196.2,
+      "attrs": { "color": "white", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 159.6,
+      "left": 205.8,
+      "attrs": { "color": "cyan", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led5",
+      "top": 15.6,
+      "left": 196.2,
+      "attrs": { "color": "orange", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 13.55,
+      "left": 268.8,
+      "attrs": { "value": "470" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 80.75,
+      "left": 259.2,
+      "attrs": { "value": "470" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 138.35,
+      "left": 259.2,
+      "attrs": { "value": "470" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 215.15,
+      "left": 288,
+      "attrs": { "value": "470" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 272.75,
+      "left": 278.4,
+      "attrs": { "value": "470" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led2:C", "esp:GND.2", "green", [ "v0", "h28.4", "v-48", "h-86.4" ] ],
+    [ "led5:C", "esp:GND.2", "green", [ "v9.6", "h-77.2", "v-38.4" ] ],
+    [ "led3:C", "esp:GND.2", "green", [ "v19.2", "h-48.4", "v-96", "h-19.2" ] ],
+    [ "led4:C", "esp:GND.2", "green", [ "v19.2", "h-67.6", "v-163.2" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v19.2", "h-67.6", "v-220.8" ] ],
+    [ "r1:2", "esp:17", "green", [ "v0" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "r2:2", "esp:16", "green", [ "v0" ] ],
+    [ "r2:1", "led5:A", "green", [ "v-9.6", "h-38.4" ] ],
+    [ "r3:1", "led3:A", "green", [ "v-9.6", "h-57.6" ] ],
+    [ "r3:2", "esp:4", "green", [ "v0" ] ],
+    [ "led4:A", "r4:1", "green", [ "v0" ] ],
+    [ "r4:2", "esp:0", "green", [ "v-57.6", "h-222", "v-9.6" ] ],
+    [ "r5:1", "led1:A", "green", [ "v0", "h-67.2" ] ],
+    [ "r5:2", "esp:2", "green", [ "v-48", "h-222", "v-57.6" ] ],
+    [ "esp:GND.1", "bz1:1", "black", [ "h0" ] ],
+    [ "bz1:2", "esp:12", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
